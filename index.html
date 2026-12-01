@@ -19,7 +19,7 @@
   --muted:#6b6b6b;
   --muted-2:#9a9a9a;
   --line:#ececec;
-  --yellow:#ffe000;
+  --yellow:#ffd400;
 }
 
 *{box-sizing:border-box}
@@ -69,7 +69,7 @@ strong{font-weight:700}
 .btn--lg{padding:18px 32px;font-size:.92rem}
 
 /* ===== Logo (square mark, brand identity) ===== */
-.logo{display:block;height:60px;width:auto;flex:0 0 auto;object-fit:contain}
+.logo{display:block;height:84px;width:auto;flex:0 0 auto;object-fit:contain}
 .logo--md{height:80px}
 
 /* ===== NAV ===== */
@@ -566,7 +566,7 @@ strong{font-weight:700}
     <div class="shell stripe__inner">
       <div class="stripe__text">
         Sie planen ein Projekt?<br/>
-        Sprechen Sie mit uns — eine Beratung kostet nichts.
+        Sprechen Sie mit uns — wir beraten Sie gerne.
       </div>
       <a href="tel:+4974153230" class="btn btn--dark stripe__cta">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
@@ -611,10 +611,6 @@ strong{font-weight:700}
               <div class="hours__row"><strong>Montag – Freitag</strong><span>08:00 – 12:00 &nbsp;·&nbsp; 13:00 – 16:00</span></div>
               <div class="hours__row"><strong>Samstag &amp; Sonntag</strong><span>Geschlossen</span></div>
               <div class="hours__row"><strong>Feiertage</strong><span>Geschlossen</span></div>
-            </div>
-            <div class="hours__now" id="hoursNow">
-              <span class="dot"></span>
-              <span id="hoursNowText">Wir berechnen Status…</span>
             </div>
           </div>
           <div class="kontakt__group">
@@ -699,7 +695,7 @@ strong{font-weight:700}
         <h2>Allgemeine Geschäftsbedingungen</h2>
       </div>
       <div class="imprint">
-        <p style="background:var(--yellow);padding:16px 18px;font-weight:600;color:var(--ink)">Allgemeine Geschäftsbedingungen der Karl-Georg Fürst Metallbau, Burkardstraße 22, 78628 Rottweil (nachfolgend „Unternehmer“). Vorschlagsfassung des Bundesverbandes Metall für Metallbauarbeiten im Bereich Konstruktionstechnik.</p>
+        <p style="background:var(--yellow);padding:16px 18px;font-weight:600;color:var(--ink)">Allgemeine Geschäftsbedingungen der Karl-Georg Fürst Metallbau, Burkardstraße 22, 78628 Rottweil (nachfolgend „Unternehmer“).</p>
         <p style="color:var(--muted);font-size:.92rem;margin-top:4px">Bereich Konstruktionstechnik · Stand: Mai 2017</p>
         <h3>§ 1  Geltung der Bedingungen</h3>
         <p>Die Leistungen des Unternehmers erfolgen ausschließlich aufgrund dieser Geschäftsbedingungen. Gegenbestätigungen des Bestellers unter Hinweis auf seine Geschäfts- bzw. Einkaufsbedingungen wird hiermit widersprochen.</p>
@@ -735,7 +731,7 @@ strong{font-weight:700}
         <p>Für diese Geschäftsbedingungen und die genannten Rechtsbeziehungen zwischen Unternehmer und Besteller gilt das Recht der Bundesrepublik Deutschland mit Ausnahme der Regelung des CISG.</p>
         <h3>§ 9  Verbraucherstreitbeilegung</h3>
         <p>Ist der Besteller ein Verbraucher, so gilt Folgendes: Der Unternehmer weist darauf hin, dass er weder verpflichtet noch bereit ist, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle nach dem Verbraucherstreitbeilegungsgesetz teilzunehmen.</p>
-        <p class="imprint__note">Stand: <span id="agbDate"></span> · Vorschlagsfassung des Bundesverbandes Metall (Stand: Mai 2017), individuell anzupassen. Diese AGB sind auf die Anforderungen der Metallbaubetriebe zugeschnitten; ob sie den individuellen Anforderungen des Betriebes vollständig gerecht werden bzw. zu erweitern oder zu modifizieren sind, ist durch den Betrieb bzw. eine rechtliche Beratung zu prüfen.</p>
+        <p class="imprint__note">Stand: <span id="agbDate"></span></p>
       </div>
     </div>
   </section>
@@ -854,25 +850,6 @@ strong{font-weight:700}
     if(a) a.textContent = new Date().toLocaleDateString('de-DE', {month:'long', year:'numeric'});
   })();
 
-  (function(){
-    const el = document.getElementById('hoursNow');
-    const txt = document.getElementById('hoursNowText');
-    if(!el || !txt) return;
-    const now = new Date();
-    const day = now.getDay();
-    const h = now.getHours(), m = now.getMinutes();
-    const t = h*60+m;
-    let open = false;
-    if(day>=1 && day<=5){
-      if((t>=8*60 && t<12*60) || (t>=13*60 && t<16*60)) open = true;
-    }
-    if(open){
-      txt.textContent = 'Geöffnet · Anruf willkommen';
-    } else {
-      el.classList.add('is-closed');
-      txt.textContent = 'Geschlossen · bitte Nachricht hinterlassen';
-    }
-  })();
 
   /* ===== Modal open/close + AJAX submit ===== */
   (function(){
@@ -923,7 +900,7 @@ strong{font-weight:700}
         }
       } catch(err){
         status.classList.add('is-err');
-        status.innerHTML = 'Die Anfrage konnte nicht gesendet werden. Bitte rufen Sie uns kurz an: <a href="tel:+4974153230" style="color:#ffe000;text-decoration:underline">0741 53 23‑0</a>';
+        status.innerHTML = 'Die Anfrage konnte nicht gesendet werden. Bitte rufen Sie uns kurz an: <a href="tel:+4974153230" style="color:#ffd400;text-decoration:underline">0741 53 23‑0</a>';
       }
     });
   })();
