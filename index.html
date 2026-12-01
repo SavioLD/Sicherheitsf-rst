@@ -262,6 +262,20 @@ strong{font-weight:700}
 @media (max-width:980px){.gallery{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.gallery{grid-template-columns:1fr}}
 
+/* Gruppen innerhalb der Galerie (nach Gewerk) */
+.gallery-group + .gallery-group{margin-top:72px}
+.gallery-group .eyebrow{font-size:.7rem;color:var(--muted);margin-bottom:20px}
+.gallery-group .eyebrow::before{width:28px}
+
+/* ===== Vollbreites Bild-Band ===== */
+.band{width:100%;height:clamp(240px,38vw,480px);overflow:hidden;background:var(--line)}
+.band img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== Bild in "Ueber uns" ===== */
+.about__photo{margin-top:56px;aspect-ratio:3/4;overflow:hidden;background:var(--line)}
+.about__photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:980px){.about__photo{aspect-ratio:4/3;margin-top:40px}}
+
 /* ===== Responsive ===== */
 @media (max-width:980px){
   .hero{padding:64px 0 90px}
@@ -390,6 +404,11 @@ strong{font-weight:700}
     </div>
   </section>
 
+  <!-- ============ BILD-BAND ============ -->
+  <div class="band">
+    <img src="bilder/band-balkonanlage.jpg" alt="Balkonanlage mit Glasgeländer und Überdachung – Maßanfertigung von Fürst Metallbau" />
+  </div>
+
   <!-- ============ YELLOW STRIPE 1 — LEIDENSCHAFT ============ -->
   <section class="stripe stripe--tall">
     <div class="shell stripe__inner">
@@ -483,6 +502,9 @@ strong{font-weight:700}
         <div class="about__year">70<span style="color:var(--yellow);font-size:.6em">+</span></div>
         <div class="about__year-bar"></div>
         <div class="about__year-sub">Jahre Metall &amp; Sicherheit · seit 1953</div>
+        <div class="about__photo">
+          <img src="bilder/werkstatt-kranmontage.jpg" alt="Montage eines vorgefertigten Stahlelements per Kran" loading="lazy" />
+        </div>
       </div>
 
       <div class="about__content">
@@ -507,18 +529,52 @@ strong{font-weight:700}
       <div class="section__head">
         <span class="eyebrow">Projekte</span>
         <h2>Arbeiten aus unserer Werkstatt.</h2>
-        <p>Geländer, Treppen, Edelstahl- und Glaskonstruktionen, Kunstschmiede und Verladetechnik — ausgeführt für Industrie, Gewerbe und private Auftraggeber in Rottweil und der Region.</p>
+        <p>Geländer, Treppen, Tore, Balkone und Sonderanfertigungen — ausgeführt für Industrie, Gewerbe und private Auftraggeber in Rottweil und der Region.</p>
       </div>
-      <div class="gallery">
-        <div class="gallery__item"><img src="bilder/img_0230.jpg" alt="Überladebrücken und Verladetechnik für den gewerblichen Bereich" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_8293.jpg" alt="Rampe mit Stahlgeländer – barrierefreier Zugang" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_2889.jpg" alt="Stahltreppe mit Gitterrost-Stufen" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_1685.jpg" alt="Edelstahl-Handlauf an einer Außentreppe" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_1601.jpg" alt="Treppengeländer aus Stahl am Hauseingang" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_9097.jpg" alt="Terrassengeländer aus Edelstahl und Glas mit Zugangstreppe" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_terrassendach.jpg" alt="Terrassenüberdachung aus Metall und Glas" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_9098.jpg" alt="Terrasse mit Glasgeländer und Edelstahl-Handlauf" loading="lazy" /></div>
-        <div class="gallery__item"><img src="bilder/img_0726.jpg" alt="Handgeschmiedetes Kreuz aus der Kunstschmiede" loading="lazy" /></div>
+
+      <div class="gallery-group">
+        <span class="eyebrow">Industrie &amp; Gewerbe</span>
+        <div class="gallery">
+          <div class="gallery__item"><img src="bilder/zufahrt-portal.jpg" alt="Zufahrtsportal mit Höhenbegrenzung für Ein- und Ausfahrt" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/anfahrschutz-halle.jpg" alt="Anfahrschutz aus Stahl in einer Lagerhalle" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/hallentor-industrie.jpg" alt="Hallentor mit Anfahrschutz und Höhenbegrenzung" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <span class="eyebrow">Tore, Zäune &amp; Sichtschutz</span>
+        <div class="gallery">
+          <div class="gallery__item"><img src="bilder/tor-cortenstahl.jpg" alt="Sichtschutzwand und Tor aus Cortenstahl" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/tor-stahl.jpg" alt="Großes Stahltor, pulverbeschichtet" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/zaunanlage-gewerbe.jpg" alt="Zaun- und Sichtschutzanlage vor einem Firmengebäude" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <span class="eyebrow">Geländer &amp; Handläufe</span>
+        <div class="gallery">
+          <div class="gallery__item"><img src="bilder/handlauf-treppenhaus.jpg" alt="Handlauf aus Stahl im Treppenhaus" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/img_1685.jpg" alt="Edelstahl-Handlauf an einer Außentreppe" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/img_1601.jpg" alt="Treppengeländer aus Stahl am Hauseingang" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <span class="eyebrow">Treppen, Stege &amp; Rampen</span>
+        <div class="gallery">
+          <div class="gallery__item"><img src="bilder/img_2889.jpg" alt="Stahltreppe mit Gitterrost-Stufen" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/img_8293.jpg" alt="Rampe mit Stahlgeländer – barrierefreier Zugang" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/img_0230.jpg" alt="Überladebrücken und Verladetechnik für den gewerblichen Bereich" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <span class="eyebrow">Balkon, Terrasse &amp; Kunstschmiede</span>
+        <div class="gallery">
+          <div class="gallery__item"><img src="bilder/img_9097.jpg" alt="Terrassengeländer aus Edelstahl und Glas mit Zugangstreppe" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/img_terrassendach.jpg" alt="Terrassenüberdachung aus Metall und Glas" loading="lazy" /></div>
+          <div class="gallery__item"><img src="bilder/img_0726.jpg" alt="Handgeschmiedetes Kreuz aus der Kunstschmiede" loading="lazy" /></div>
+        </div>
       </div>
     </div>
   </section>
